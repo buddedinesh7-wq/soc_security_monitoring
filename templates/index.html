@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SOC Security Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>SOC Security Monitoring Dashboard</h1>
+<p>Security Log Monitoring and Threat Detection</p>
+
+<div class="cards">
+    <div class="card">
+        <h3>Total Logs</h3>
+        <h2>{{ total }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Failed Logins</h3>
+        <h2>{{ failed }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Security Alerts</h3>
+        <h2>{{ alerts|length }}</h2>
+    </div>
+</div>
+
+<h2>Security Alerts</h2>
+
+<table>
+<tr>
+    <th>IP Address</th>
+    <th>Alert</th>
+    <th>Severity</th>
+    <th>Status</th>
+</tr>
+
+{% for alert in alerts %}
+<tr>
+    <td>{{ alert[1] }}</td>
+    <td>{{ alert[2] }}</td>
+    <td>{{ alert[3] }}</td>
+    <td>{{ alert[4] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Security Logs</h2>
+
+<table>
+<tr>
+    <th>Timestamp</th>
+    <th>IP Address</th>
+    <th>Event</th>
+    <th>Status</th>
+</tr>
+
+{% for log in logs %}
+<tr>
+    <td>{{ log.timestamp }}</td>
+    <td>{{ log.ip }}</td>
+    <td>{{ log.event }}</td>
+    <td>{{ log.status }}</td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
